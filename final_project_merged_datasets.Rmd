@@ -1,0 +1,76 @@
+---
+title: "Project Datasets"
+author: "Group 5, Ramzy Aquino"
+date: "03-14-2025"
+output: html_document
+---
+
+# To size down the amount of values shown on-screen at once, the sample_n() function is used to show a glimpse of the dataset rather than all of the data.
+
+# Loading tidyverse to interact with the datasets.
+
+```{r}
+library(tidyverse)
+```
+
+# Loading and reviewing the Cost of Living Index csv file.
+
+```{r}
+col_index <- read_delim("Cost_of_Living_Index_2022.csv")
+```
+
+```{r}
+dim(col_index)
+```
+
+```{r}
+sample_n(col_index, 10)
+```
+
+# Loading and reviewing the Life Expectancy vs GDP per Capita csv file.
+
+```{r}
+DataSet <- read_delim("life-expectancy-vs-gdp-per-capita.csv")
+```
+
+```{r}
+dim(DataSet)
+```
+
+```{r}
+sample_n(DataSet, 10)
+```
+
+# Checking to see if missing rows/values are fine to remove.
+
+```{r}
+DataSet_by_col_index1 <- merge(DataSet, col_index, by.x = "Entity", by.y = "Country", all = T)
+sample_n(DataSet_by_col_index1, 10)
+```
+
+```{r}
+DataSet_by_col_index1 %>%
+  filter(is.na(Code) | is.na(Rank)) %>%
+  select(Entity, "Period life expectancy at birth - Sex: total - Age: 0", "Cost of Living Index")
+```
+
+# Fully merged dataset with missing values removed after reviewing data.
+
+```{r}
+DataSet_by_col_index <- merge(DataSet, col_index, by.x = "Entity", by.y = "Country")
+sample_n(DataSet_by_col_index, 10)
+```
+
+# Selecting and renaming columns to fit the statement and research for the project.
+
+```{r}
+DataSet_by_col_index <- DataSet_by_col_index %>%
+  select("country" = Entity, "code" = Code, "DataSet" = "Period life expectancy at birth - Sex: total - Age: 0", "region" = "World regions according to OWID", "col_index" = "Cost of Living Index", "rent_index" = "Rent Index", "grocery_index" = "Groceries Index", "restraunt_index" = "Restaurant Price Index", "lpp_index" = "Local Purchasing Power Index")
+sample_n(DataSet_by_col_index, 10)
+```
+
+# After reviewing the values and data, the dataset was converted to a .csv file and shared with other group members to work on graphing
+
+```{r}
+write.csv(DataSet_by_col_index, file = 'Life Expectancy by Cost of Living Index 2022.csv', row.names = FALSE)
+```

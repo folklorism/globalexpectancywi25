@@ -1,0 +1,705 @@
+---
+title: "final report info 201 wi '25 including code html"
+author: "Keren Truong"
+date: "2025-03-14"
+output: html_document
+---
+
+---
+title: "Final Report"
+author: "Keren Truong"
+date: "2025-03-05"
+output: html_document
+---
+Group: Ramzy Aquino, Abdimalik Ibrahim, Smriti Srivatsa, Keren Truong
+
+Loading in the datasets:
+
+```{r include = FALSE}
+# Load in tidyverse
+library(tidyverse)
+
+```
+
+```{r include = FALSE}
+DataSet <- read_delim("C:/Users/Kylie/Downloads/Life Expectancy by Cost of Living Index 2022.csv")
+```
+
+
+### Abstract
+
+During 2022, the world experienced coming back from pandemic level activity and
+began to "bounce back" to normal average day-to-day activities, which includes
+economic spending. The correlations we found between the regions (and countries)
+with correlated indexes such as rent, groceries, cost of living - found that Europe and Asia 
+mainly dominated in higher cost of living situations with higher life expectancies.
+In the realm of grocery index, most countries had pretty average indexes for a high 
+life expectancy. All regions averaged in a similar life expectancy from a range of 
+68-81 years old globally. Region to region will depend on the countries econonmic power, spending,
+and habits that determine the indexes, and therefore potential life expectancy.
+
+### Introduction
+With every year, we discussed  the cost of living in the United States has
+skyrocketed in the recent past years. We wondered about the different cost
+of living outside of the United States. We are beginning to account for our 
+own necessities such as groceries, utilities, etc. 
+
+For the time period we are investigating, we decided on 2022. It is a time period
+where it is mostly a post-corona virus time. Not only did we want to see the different 
+correlations of the cost of living with life expectancy, but how society would recover 
+from a deadly world-wide virus and how the cost of living can bounce back from 
+such horrid global events.
+
+Our work explores the correlation between cost of living and life expectancy is important. 
+Our stakeholders are anyone who are curious to see the cost of living in a certain country 
+and/or region. This can also be for individuals who are curious about moving to such areas 
+and want to know the cost of living. Our audience also includes individuals who research the 
+underlying reasons of a lower or higher expectancy in a certain region - which vary greatly 
+from country to country. It gives individuals the perspective of many potential living situations 
+that affect how long someone lives for, and how that can be applied to our stakeholders lives in 
+a broader sense. 
+
+We came up with four research questions to explore the cost of living and the life
+expectancy of a country:
+
+1. What are the trends with the countries that have a higher cost of living and
+those that have a lower cost of living?
+
+2. Are there any correlations between the different variables present in our datasets?
+
+3. What predictions can we draw from the cost of living and average life expectancy?
+
+4. What might the factors be in the countries that result to a higher or lower
+life expectancy?
+
+### Data Source
+
+https://ourworldindata.org/grapher/life-expectancy-vs-gdp-per-capita
+The source of the data is from Our World In Data. Since Our World In Data is a
+non-profit, the data is licensed under CC By, which makes it free and accessible
+for public use. The data is collected by the Untied Nations 2024 World Population 
+Prospects and the Human Mortality Database. In this specific dataset, it represents the 
+average life expectancy in years for a country and the GDP per capita associated with 
+the life expectancy. We chose this dataset since there was life expectancy in a 
+variety of countries in the year of 2022.
+
+https://www.kaggle.com/code/nhanbaoho/analysis-of-cost-of-living-index-2022/input
+The data from Numbeo is crowd sourced, which means their data is user-contributed. 
+There are also sources that come from other public sources of data that are inputted 
+to Numbeo’s database such as supermarket websites, government institutions, and more. 
+Their data usage permissions allow the public for personal, academic, and commercial 
+use of data. In the case of the cost of living dataset, each row represents the country’s 
+quality of life through a cost of living index (i.e. groceries, restaurants, transportation, 
+utilities, etc.). The index is relative to New York City’s cost of living. For comparison, 
+an index of 120 is 20% more expensive than NYC in the Cost of Living Index (not including rent). 
+The Rent Index suggests that an Index of 80 indicates the rental prices are 20% lower than NYC. 
+That follows with the rest of the indices. We chose this dataset because there is a way to 
+represent the cost of living in a way that transcends cost wise, and is applicable to all the
+countries based on one control factor (being a NYC index).
+
+### Data
+
+In the original data set for the cost of living index, there are 8 columns and 139 rows. 
+Each row represents each country's cost of living by a set of factors that determine 
+the cost of living. The relevant variables in these instances are the cost of living, 
+rent, groceries, restaurant, and local purchasing indices. In the cost of living dataset, 
+there were missing values with the countries, so we omitted the following countries from our data:
+
+- Angola
+
+- Benin
+
+- Burkina Faso
+
+- Burundi
+
+- Cape Verde
+
+- Central African Republic
+
+- Chad
+
+- Comoros
+
+- Congo
+
+- Cote d’Ivoire
+
+- Czechia
+
+- Democratic Republic of Congo
+
+- Djibouti
+
+- Dominica
+
+- Equatorial Guinea
+
+- Eswatini
+
+- Gabon
+
+- Guinea
+
+- Guinea-Bissau
+
+- Haiti
+
+- Kyrgyzstan
+
+- Laos
+
+- Lesotho
+
+- Liberia
+
+- Madagascar
+
+- Malawi
+
+- Mali
+
+- Mauritania
+
+- Mozambique
+
+- Namibia
+
+- Niger
+
+- North Korea
+
+- Saint Lucia
+
+- Sao Tome and Principe
+
+- Sierra Leone
+
+- Tajikistan
+
+- Togo
+
+- Turkmenistan
+
+The rest of the values are plausible and useable, but there are a total of 38 countries
+that are omitted from the final merged dataset.
+
+In the original data set for the life expectancy and GDP per capita, there are 165 
+columns and 12 rows. Each row represents the GDP per country, and includes things 
+like the population. The relevant variables in this data set are the countries, the population 
+and the life expectancy. The following countries from the life expectancy and GDP per
+capita dataset had to be omitted due to missing values:
+
+- Bahamas
+
+- Belize
+
+- Bermuda
+
+- Bosnia and Herzegovina
+
+- Czech Republic
+
+- Fiji
+
+- Guernsey
+
+- Ivory Coast
+
+- Jersey
+
+- Kosovo (Disputed Territory)
+
+- Macao
+
+- Maldives
+
+- Somalia
+
+- Suriname
+
+- Trinidad and Tobago
+
+There are much less countries with missing values compared to the cost of living dataset, 
+but there are still 15 total countries omitted from our final merged dataset. 
+
+### Method
+
+Before cleaning and merging the datasets, both datasets were checked using the 
+library(tidyverse) functions along with R-code chunks and put into a read_delim() 
+function in separate code chunks to make sure the datasets were readable. After 
+getting a good look at the variables and values, we merged by the key of the country, 
+or by “Entity” and “Country” in the “life expectancy vs. GDP per capita” and 
+“cost of living index” datasets respectively.
+
+Both values had their NA values removed, but by viewing all of the omitted variables
+through the “all = T” variable in the merge function to understand why, some countries
+were lacking values tied to the other dataset. Belize, as an example, had no life 
+expectancy values from the “life expectancy vs. GDP per capita.” These values in 
+the countries with NA values are unnecessary since major comparative data needed 
+for them was missing.
+
+Along with the merge, all of the columns were renamed to be usable and understandable. 
+For example, “Cost of Living Index” was renamed to “col_index.” This was done through 
+the select function after the merge to select certain columns relevant to the topic. 
+Bringing back the previous example, by setting the new dataset to the one with the select 
+function using <- and piping the select function, then by calling the ("Cost of Living Index")
+and using the = and a new name like so, "col_index" = "Cost of Living Index", 
+the column would be renamed.
+
+There were some stand out columns from either datasets such as “Rank”, “Population”,
+and “GDP per capita” that were deemed unnecessary since they were either unnecessary
+or irrelevant to the topic. There were also additional time columns in the life expectancy
+vs. GDP per capita dataset that were irrelevant since both graphs were from 2022, 
+so those were omitted as well.
+
+The merged, cleaned, and finalized dataset has 124 rows and 9 columns. The dataset is
+left with the following columns: 
+
+- country name
+
+- country code
+
+- life expectancy
+
+- region
+
+- cost of living index
+
+- rent index
+
+- groceries index
+
+- restaurant index
+
+- local purchasing power (lpp) index
+
+The main focus is on the country name, life expectancy, region, and cost of living 
+index. Additional index variables are bits of information that help support our main idea. 
+
+Filter, rank, and head/tail functions were all used to get better comparisons such
+as the highest cost of living index, the top five countries with the lowest cost 
+of living index, or the highest life expectancy for each region.
+
+Some challenges or limitations of the data manipulation and analysis mostly laid 
+in the datasets themselves. There were some countries left out since they did not
+exist in the dataset or were filtered out because of missing values. The data, 
+though not exact on every country’s cost of living and life expectancy, is still 
+able to support our topic on finding the correlation of these ideas. 
+
+### Method: R Code 
+
+#### Loading and reviewing the Cost of Living Index csv file.
+
+```{r}
+col_index <- read_delim("C:/Users/Kylie/Downloads/Cost_of_Living_Index_2022.csv")
+```
+
+```{r}
+dim(col_index)
+```
+
+```{r}
+sample_n(col_index, 10)
+```
+
+#### Loading and reviewing the Life Expectancy vs GDP per Capita csv file.
+
+```{r}
+dataset <- read_delim("C:/Users/Kylie/Downloads/life-expectancy-vs-gdp-per-capita.filtered/life-expectancy-vs-gdp-per-capita.csv")
+```
+
+```{r}
+dim(dataset)
+```
+
+```{r}
+sample_n(dataset, 10)
+```
+
+#### Checking to see if missing rows/values are fine to remove.
+
+```{r}
+dataset_by_col_index1 <- merge(dataset, col_index, by.x = "Entity", by.y = "Country", all = T)
+sample_n(dataset_by_col_index1, 10)
+```
+
+```{r}
+dataset_by_col_index1 %>%
+  filter(is.na(Code) | is.na(Rank)) %>%
+  select(Entity, "Period life expectancy at birth - Sex: total - Age: 0", "Cost of Living Index")
+```
+
+#### Fully merged dataset with missing values removed after reviewing data.
+
+```{r}
+dataset_by_col_index <- merge(dataset, col_index, by.x = "Entity", by.y = "Country")
+sample_n(dataset_by_col_index, 10)
+```
+
+#### Selecting and renaming columns to fit the statement and research for the project.
+
+```{r}
+dataset_by_col_index <- dataset_by_col_index %>%
+  select("country" = Entity, "code" = Code, "DataSet" = "Period life expectancy at birth - Sex: total - Age: 0", "region" = "World regions according to OWID", "col_index" = "Cost of Living Index", "rent_index" = "Rent Index", "grocery_index" = "Groceries Index", "restraunt_index" = "Restaurant Price Index", "lpp_index" = "Local Purchasing Power Index")
+sample_n(dataset_by_col_index, 10)
+```
+
+####  After reviewing the values and data, the dataset was converted to a .csv file and shared with other group members to work on graphing
+
+```{r}
+write.csv(dataset_by_col_index, file = 'Life Expectancy by Cost of Living Index 2022.csv', row.names = FALSE)
+```
+
+### Results
+
+#### Top 10 Countries by Rent Index
+```{r}
+top_10 <- DataSet %>%
+  arrange(desc(col_index)) %>%
+  slice(1:10)
+
+ggplot(top_10, aes(x=reorder(country, col_index), y=col_index, fill=region)) +
+  geom_col() + 
+  labs(title="Top 10 Countries by Cost of Living Index",
+       x="Country",
+       y="Cost of Living Index",
+       color="Region",
+       size="Cost of Living Index") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle=45, hjust=1, size=10))
+```
+
+The top ten countries that have the highest rent index were mainly Asia and 
+Europe by region. As a side note, we  The top ten countries are the following:
+
+- Switzerland
+
+- Norway
+
+- Iceland
+
+- Barbados
+
+- Israel 
+
+- Denmark
+
+- Singapore
+
+- Hong Kong
+
+- Luxembourg
+
+- Australia
+
+- Hong Kong
+
+- Singapore
+
+- Luxembourg
+
+- Switzerland
+
+- Qatar
+
+- United Arab Emirates
+
+- Ireland
+
+- United States
+
+- Iceland
+
+- Australia
+
+#### Bottom 10 Countries by Rent Index
+```{r}
+bottom_10 <- DataSet %>%
+  arrange(rent_index) %>%
+  slice(1:10)
+
+ggplot(bottom_10, aes(x=reorder(country, rent_index), y=rent_index, fill=region)) +
+  geom_col() + 
+  labs(title="Bottom 10 Countries by Rent Index",
+       x="Country",
+       y="Rent Index",
+       color="Region",
+       size="Rent Index") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle=45, hjust=1, size=10))
+```
+
+When looking at the correlated grocery index and life expectancy of the bottom 
+ten countries, they are the following:
+
+- North Macedonia
+
+- Egypt
+
+- Tunisia
+
+- India
+
+- Syria
+
+- Algeria
+
+- Bangladesh
+
+- Nepal
+
+- Pakistan
+
+- Afghanistan
+
+These regions tend to be more in South Asia, Central Asia, North Africa, with an 
+outlier of a European country. 
+
+#### Cost of Living Index vs Life Expectancy
+
+```{r}
+# Cost of Living Index vs Life Expectancy plot
+ggplot(DataSet,
+       aes(col_index,life_exp, col = region)) + 
+  geom_point() + 
+  geom_smooth(method="lm", se=FALSE, color="blue", ) +
+  labs(title = "Cost of Living Index vs Life Expectancy", x = "Cost of Living Index", y = "Life Expectancy")
+```
+
+In the graph that displays the Cost of Living Index with the Life Expectancy, it
+shows that Asia and Europe have the highest Life Expectancy. Africa has the lowest life expectancy with the lowest cost
+of living index. South America has a slightly higher life expectancy. North America has a slightly more expensive
+cost of living index. These regions all fall under 100 for the index - around 50, which means they fall 50% under
+the average NYC cost of living average in 2022. 
+
+When we look at the correlation of the top and bottom ten countries of cost of living indexes, 
+it follows the same pattern of regions that are in our top three highest life expectancy. 
+Moreso, the top ten by cost of living index are European, Southeast Asian, East Asian, 
+North American, and an outlier of the Oceania (Australia). While the bottom ten are
+in South Asia, North Africa, and South America.
+
+#### Top 10 Countries with the Cost of Living Index
+
+```{r}
+top_10 <- DataSet %>%
+  arrange(desc(col_index)) %>%
+  slice(1:10)
+
+ggplot(top_10, aes(x=reorder(country, col_index), y=rent_index, fill=region)) +
+  geom_col() + 
+  labs(title="Top 10 Countries by Cost of Living Index",
+       x="Country",
+       y="Cost of Living Index",
+       color="Region",
+       size="Cost of Living Index") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle=45, hjust=1, size=10))
+```
+
+The top ten countries by living index are the following:
+
+- Switzerland
+
+- Norway
+
+- Iceland
+
+- Barbados
+
+- Israel
+
+- Denmark
+
+- Singapore
+
+- Hong Kong
+
+- Luxemborg
+
+- Australia
+
+#### Bottom 10 Countries with Cost of Living
+
+```{r}
+bottom_10 <- DataSet %>%
+  arrange(col_index) %>%
+  slice(1:10)
+
+ggplot(bottom_10, aes(x=reorder(country, col_index), y=col_index, fill=region)) +
+  geom_col() + 
+  labs(title="Bottom 10 Countries by Cost of Living Index",
+       x="Country",
+       y="Cost of Living Index",
+       color="Region",
+       size="Cost of Living Index") +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle=45, hjust=1, size=10))
+```
+
+The bottom ten countries by the cost of living index are the following:
+
+- Pakistan
+
+- Afghanistan
+
+- India
+
+- Colombia
+
+- Algeria
+
+- Uzbekistan
+
+- Tunisia
+
+- Nepal
+
+- Turkey
+
+- Kazakhstan
+
+
+#### Grocery Index vs Life Expectancy
+
+```{r}
+ggplot(DataSet, aes(x=grocery_index, y=life_exp)) +
+  geom_point(aes(color=region), size=3, alpha=0.5) +
+  geom_smooth(method="lm", se=FALSE, color="blue") +
+  labs(title="Grocery Index vs Life Expectancy", 
+       x="Grocery Index", 
+       y="Life Expectancy (Years)") +
+  theme_minimal() + 
+  theme(legend.position="top")
+```
+
+When looking at the grocery index and life expectancy correlations, we can see visually
+that the regions that are mainly at the top are brown and green dots, once again 
+representing Asia and Europe with decent grocery indexes and the higher ends of 
+life expectancy. This pattern of Asia and Europe as regions showing up highest on
+the life expectancy and the cost of living index. 
+
+#### Region vs Life Expectancy
+
+```{r}
+#Creating Avg Life Expectancy per region
+DataSet <- DataSet %>% 
+  group_by(region) %>% 
+  mutate(life_exp_PR = mean(life_exp,na.rm = TRUE)) %>% 
+  ungroup()
+
+#Creating extension of data frame for second plot
+DataSet2 <- data.frame(
+  region = unique(DataSet$region),
+  life_exp_PR_2 = unique(DataSet$life_exp_PR))
+
+
+#Creating Region vs Life Expectancy plot
+ggplot(DataSet2,
+       aes(region,life_exp_PR_2)) + 
+  geom_col() + 
+  labs(title = "Region vs Life Expectancy", x = "Region", y = "Life Expectancy") + 
+scale_y_continuous(
+      limits = c(0, 82))
+```
+
+In a relative manner, the range of ages for life expectancy and region range from 
+68-82 years old. Factors that affect these life expectancy are included in the 
+indexes like what people eat, wages/how much money someone earns to pay for food 
+and rent, etc. This can also be in the dataset itself where as Oceania for example,
+though has the highest life expectancy of 82 years old, our dataset includes two
+countries versus the other top three regions (Europe, Asia, and North America).
+
+### Discussion
+
+1. What are the trends with the regions that have a higher cost of living and
+those that have a lower cost of living?
+
+The trends, mentioned in the results, is that the top three (not including Oceania
+since this region only included two countries), is that they need a higher cost of 
+living to sustain higher ended items and higher quality items such as housing, food production,
+employment wages, government, etc., which in-turn, give individuals who live in these
+regions higher life expectancy and assumably, higher quality of life in housing, 
+food eaten, living conditions, healthcare, satisfaction. That is an oversimplification 
+since different part of regions, such as Asia, might experience high life expectancy
+with high costs of living while other regions of Asia experience lower costs of living
+with life expectancy. That can be an indicator of South vs East Asia and how different
+government decide to support their citizens through government, how the average routine 
+citizens live out their days, etc.
+
+2. Are there any correlations between the different variables present in our datasets?
+
+The top four regions with the highest life expectancy are Oceania, Europe, 
+Asia, and North America. However, Oceania is an outlier with only 
+two countries on our dataset, so the average life expectancy is skewed higher 
+than the averages of Europe, Asia, and North America. 
+
+When looking at the top and bottom ten countries by rent index, they all are more popular because of the demand to live in that country, the population density and how much people live in a small piece of land due to job opportunities and housing options, and the cost of living where it is higher, but if wages are high, then balances out. With the bottom ten countries and their rent indexes, some factors that could play into why the index is so low is because of lower demands for housing and in correlation, lower cost of living. There could also be weaker job markets in the country which leads to less demand to live in a certain location. There is also abundent land availability if there is lower demands for housing.
+
+With the top ten countries with the cost of living, the reason they're the top ten are because these countries typically pay higher wages, which therefore enhances the spending power of citizens, and that jacks the prices of real esate. This also means with a more powerful currency and spending power in citizens, the government is able to provide high quality public service. On the other spectrum, the bottom ten countries can face lower wages and economic development, which leads to a weaker currency. With lower wages, there is less spending happening, lower demand, and for those good and services. 
+
+3. What predictions can we draw from the region and average life expectancy?
+
+We can predict that the culture and customs surrounding food habits affect life expectancy 
+based on different countries. Whether they decide to buy groceries from a store, takeout, 
+grow and maintain their own food - they're all potential factors. The type of food specific 
+countries prefer and can grow within their climate is another one.
+
+We can also predict that areas with low costs of living and low life expectancy
+indicates factors outside of prices. This can be from factors like a less in demand job
+market in those countries, and as a result, there isn't enough money being cirulated,
+and can make the spending power of citizens weaker. That, as a result, can make costs
+of living lower. There also could be low housing ownership but abundent land open. Regions
+can offer different healthcare quality, income levels, quality food and nutrition education and awareness.
+
+4. What might the factors be in the countries that result to a higher or lower
+life expectancy?
+
+A factor that can result to higher or lower life expectancy can be based on the eating habits 
+of individuals, how they obtain the food, and how they prepare their food to be eaten. Of
+course, this is very dependent by region and by country. The
+nutrional value of someone's food, and the knowledge they have with that food is a big 
+part of their habits and affect on expectancy.
+
+A second factor that might lead to higher or lower expectancy is the occupation of 
+an individual. That includes the specific tasks their job entails (physical labor or 
+a white collar), how much their wage is per hour, the location of their occupation, 
+and how much people they need to support with their wage are a handful of considerations 
+with the cost of living aspect. If an individual makes less than the average amount, 
+their options to live at a certain place are limited to the lower cost-of-living areas. 
+
+With the limitations in our data, those things would include the lack of access to
+every single country and the cost of living index. Our dataset is as extensive as possible,
+but we are not able to get all the small countries. Another limitation is that the index
+is centered towards North America in the USD currency. The third limitation to our data
+that it is more skewed to the more popular and known countries, which leaves smaller
+ones still unresearched and looked upon.
+
+In terms of the direction of our future research, finding the correlation of food customs 
+in a specific country/region would be interesting with any physical and mental health
+effects. There are so many reasons for why a region's and countries' life expectancy is 
+the way it is, and digging deeper into those reasons by patterns of eating, as an 
+an example, is a good start. We could also look into the occupations of a certain region,
+and the correlation of that life expectancy. The types of jobs individuals take country
+by country can show how much physical labor they partake in, if they do a white collar 
+job, if they do something outside the blue and white collar occupations, and see
+any trends associated with regions. Our findings have a general overlook to life expectancy
+and the regions associated to see trends and correlations, and when we get an even deeper 
+dive, there is more concrete data displayed to cement our findings with life expectancy 
+and with regions/countries.
+
+
+### Summary
+
+We researched the correlation of average life expectancy and the cost of living globally in the year of 2022. 
+We had a comphrehensive look into post-COVID society and costs of living for curious young adults looking
+into the cost of living globally. We find that the Northern European, East Asian, and North American
+regions typically have the highest life expectancy average with the cost of living index. With the bottom ten
+countries, they are typically from regions like North Africa and South Asia, which indicates a lower demand for 
+employment globally, and that demand for property ownership like housing could also be lower. Education to 
+countries with a lower indexes significantly improves life quality and gives them a chance to modernize and 
+adapt. 
+
+With more insight in our research, we gain better insight into the state of society in our economy after
+a pandemic, and we also get a chance to explore the different living costs and the implications behind them.
+
